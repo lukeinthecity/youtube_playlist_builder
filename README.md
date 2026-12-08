@@ -94,8 +94,8 @@ pip install tkinterdnd2
 Because this utility is entirely open-source, you must supply your own secure credentials from the Google Cloud Console. Follow these steps to generate your keys:
 
 1. **Create Project:** Go to [Google Cloud Console](https://console.cloud.google.com/) and create a new project.
-2. **Configure Consent:** Navigate to **Google Auth Platform** (this replaced the old single "OAuth consent screen" page — it's now split into separate **Branding** / **Audience** / **Data Access** / **Clients** tabs). Fill in the minimal required fields under **Branding**, then go to the **Audience** tab: set the user type to **External** and add your email under **Test users**, then save.
-3. **Generate Keys:** Go to **Credentials > + Create Credentials > OAuth client ID**. Select **Desktop app**, create, and **Download JSON**. (Google Auth Platform's **Clients** tab is a newer, equivalent path to the same OAuth client creation flow if you land there instead.)
+2. **Configure Consent:** Navigate to **Google Auth Platform** (this replaced the old single "OAuth consent screen" page). If this is your first time setting it up, the page shows **Google Auth Platform not configured yet** with a **Get started** button — click it and work through the wizard: enter an **App name** and your **user support email**, choose **External** for the audience (this choice is made inside the wizard), add a **contact email**, agree to the policy, and click **Create**. The **Branding** / **Audience** / **Data Access** / **Clients** tabs exist only after that wizard has been completed. Once the platform is configured (or if it already was), go to the **Audience** tab and add your email under **Test users**, then save. If you are returning to an already-configured app, you can instead fill in the minimal required fields under **Branding** and then use the **Audience** tab the same way.
+3. **Generate Keys:** Go to **Credentials > + Create Credentials > OAuth client ID**. Select **Desktop app**, create, and **Download JSON**. (Google Auth Platform's **Clients** tab is a newer, equivalent path to the same OAuth client creation flow if you land there instead.) On the **Create OAuth client ID** screen, leave the **Use this client for an AI-powered agent** checkbox unchecked for this tool. The screen also notes that it may take 5 minutes to a few hours for settings to take effect — if a fresh client fails on the first sign-in, wait and try again before changing anything.
 4. **Configure YouTube API:** Click on **API Library**. Search for and enable the **YouTube Data API v3**.
 5. **Link to App:** Launch the GUI and click **Import client_secret.json…**, then select the file you just downloaded — it's copied into place automatically. (Running the CLI instead? Move the downloaded file into your project folder and rename it exactly to `client_secret.json`.)
 
@@ -164,7 +164,7 @@ Because this tool runs in a local sandbox mode utilizing personal Google Cloud C
 * **The Fix:**
   1. Open the [Google Cloud Console](https://console.cloud.google.com/).
   2. Navigate to **Google Auth Platform** > **Audience** (this replaced the old "APIs & Services > OAuth consent screen" page).
-  3. Scroll down to the **Test users** sub-section and click **+ ADD USERS**.
+  3. Scroll down to the **Test users** sub-section and click **Add users**.
   4. Type your exact Google/YouTube email address, click **Add**, and save.
   5. Close the hung browser window, restart the utility, and log in again.
 
